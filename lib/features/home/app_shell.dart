@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/theme/app_theme.dart';
+
 import '../../data/local/app_database.dart';
 import '../detection/detection_screen.dart';
 import '../history/history_screen.dart';
@@ -10,10 +12,7 @@ import 'home_screen.dart';
 import 'tutorial_overlay.dart';
 
 class AppShell extends StatefulWidget {
-  const AppShell({
-    super.key,
-    this.showTutorialOnInit = true,
-  });
+  const AppShell({super.key, this.showTutorialOnInit = true});
 
   final bool showTutorialOnInit;
 
@@ -44,8 +43,7 @@ class _AppShellState extends State<AppShell> {
   // Periksa status tutorial yang tersimpan di database lokal.
   Future<void> _loadTutorialStatus() async {
     try {
-      final hasSeenTutorial =
-          await AppDatabase.instance.hasSeenHomeTutorial();
+      final hasSeenTutorial = await AppDatabase.instance.hasSeenHomeTutorial();
 
       if (!mounted) return;
       if (widget.showTutorialOnInit && !hasSeenTutorial) {
@@ -126,30 +124,34 @@ class _AppShellState extends State<AppShell> {
             children: [
               const Text(
                 'Pilih Metode Grading Pisang',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 20),
               ListTile(
                 leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFE6F2E5),
-                  child: Icon(Icons.camera_alt, color: Color(0xFF00880C)),
+                  backgroundColor: AppColors.mint,
+                  child: Icon(Icons.camera_alt, color: AppColors.charcoal),
                 ),
-                title: const Text('Ambil Foto', style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text(
+                  'Ambil Foto',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: const Text('Gunakan kamera secara langsung'),
                 onTap: () => _handlePickImage(modalContext, ImageSource.camera),
               ),
               const Divider(),
               ListTile(
                 leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFE6F2E5),
-                  child: Icon(Icons.photo_library, color: Color(0xFF00880C)),
+                  backgroundColor: AppColors.mint,
+                  child: Icon(Icons.photo_library, color: AppColors.charcoal),
                 ),
-                title: const Text('Pilih dari Galeri', style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text(
+                  'Pilih dari Galeri',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: const Text('Ambil foto dari penyimpanan perangkat'),
-                onTap: () => _handlePickImage(modalContext, ImageSource.gallery),
+                onTap: () =>
+                    _handlePickImage(modalContext, ImageSource.gallery),
               ),
               const SizedBox(height: 10),
             ],
@@ -160,50 +162,44 @@ class _AppShellState extends State<AppShell> {
   }
 
   List<TutorialTargetItem> get _tutorialTargets => [
-        TutorialTargetItem(
-          key: _bannerKey,
-          number: 1,
-          title: 'Banner Deteksi Cepat AI',
-          description:
-              'Ketuk kartu kuning ini untuk langsung memotret pisang dengan kamera atau memilih foto dari galeri.',
-        ),
-        TutorialTargetItem(
-          key: _gradeCategoryKey,
-          number: 2,
-          title: 'Informasi Kategori Grade',
-          description:
-              'Ringkasan standar mutu pisang: Grade A (kualitas baik), Grade B (cukup baik), dan Grade C (kurang layak).',
-        ),
-        TutorialTargetItem(
-          key: _tipsKey,
-          number: 3,
-          title: 'Panduan & Tips Pengambilan Foto',
-          description:
-              'Ketuk kartu ini untuk membaca tips pencahayaan dan fokus kamera agar hasil deteksi CNN lebih akurat.',
-        ),
-        TutorialTargetItem(
-          key: _historyBtnKey,
-          number: 4,
-          title: 'Pintasan Riwayat Deteksi',
-          description:
-              'Gunakan tombol ini untuk melihat daftar hasil grading pisang yang telah disimpan di perangkat.',
-        ),
-        TutorialTargetItem(
-          key: _cameraFabKey,
-          number: 5,
-          title: 'Tombol Kamera Utama',
-          description:
-              'Tombol cepat di tengah bawah untuk memindai kualitas pisang kapan saja dari halaman mana pun.',
-          isCircleShape: true,
-        ),
-        TutorialTargetItem(
-          key: _bottomNavKey,
-          number: 6,
-          title: 'Menu Navigasi Utama',
-          description:
-              'Gunakan baris menu ini untuk berpindah antara halaman Beranda, Riwayat, Panduan, dan Profil.',
-        ),
-      ];
+    TutorialTargetItem(
+      key: _bannerKey,
+      number: 1,
+      title: 'Banner Deteksi Cepat AI',
+      description: 'Ketuk kartu kuning ini untuk langsung memotret pisang dengan kamera atau memilih foto dari galeri.',
+    ),
+    TutorialTargetItem(
+      key: _gradeCategoryKey,
+      number: 2,
+      title: 'Informasi Kategori Grade',
+      description: 'Ringkasan standar mutu pisang: Grade A (kualitas baik), Grade B (cukup baik), dan Grade C (kurang layak).',
+    ),
+    TutorialTargetItem(
+      key: _tipsKey,
+      number: 3,
+      title: 'Panduan & Tips Pengambilan Foto',
+      description: 'Ketuk kartu ini untuk membaca tips pencahayaan dan fokus kamera agar hasil deteksi CNN lebih akurat.',
+    ),
+    TutorialTargetItem(
+      key: _historyBtnKey,
+      number: 4,
+      title: 'Pintasan Riwayat Deteksi',
+      description: 'Gunakan tombol ini untuk melihat daftar hasil grading pisang yang telah disimpan di perangkat.',
+    ),
+    TutorialTargetItem(
+      key: _cameraFabKey,
+      number: 5,
+      title: 'Tombol Kamera Utama',
+      description: 'Tombol cepat di tengah bawah untuk memindai kualitas pisang kapan saja dari halaman mana pun.',
+      isCircleShape: true,
+    ),
+    TutorialTargetItem(
+      key: _bottomNavKey,
+      number: 6,
+      title: 'Menu Navigasi Utama',
+      description: 'Gunakan baris menu ini untuk berpindah antara halaman Beranda, Riwayat, Panduan, dan Profil.',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -224,19 +220,29 @@ class _AppShellState extends State<AppShell> {
     return Stack(
       children: [
         Scaffold(
-          body: IndexedStack(
-            index: _currentIndex,
-            children: pages,
-          ),
-          floatingActionButton: FloatingActionButton(
+          body: IndexedStack(index: _currentIndex, children: pages),
+          floatingActionButton: Container(
             key: _cameraFabKey,
-            elevation: 4,
-            backgroundColor: const Color(0xFF00880C),
-            shape: const CircleBorder(),
-            child: const Icon(Icons.camera_alt_rounded, color: Colors.white, size: 28),
-            onPressed: () => _showScanOptions(context),
+            decoration: const BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                colors: [AppColors.green, AppColors.yellow],
+              ),
+            ),
+            child: FloatingActionButton(
+              elevation: 0,
+              backgroundColor: Colors.transparent,
+              shape: const CircleBorder(),
+              child: const Icon(
+                Icons.camera_alt_rounded,
+                color: AppColors.charcoal,
+                size: 28,
+              ),
+              onPressed: () => _showScanOptions(context),
+            ),
           ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: BottomAppBar(
             key: _bottomNavKey,
             shape: const CircularNotchedRectangle(),
@@ -280,10 +286,7 @@ class _AppShellState extends State<AppShell> {
 
         // Overlay Halaman Tutorial di Atas Halaman Utama (Dashboard)
         if (_showTutorial && _currentIndex == 0)
-          TutorialOverlay(
-            targets: _tutorialTargets,
-            onFinish: _finishTutorial,
-          ),
+          TutorialOverlay(targets: _tutorialTargets, onFinish: _finishTutorial),
       ],
     );
   }
@@ -294,7 +297,7 @@ class _AppShellState extends State<AppShell> {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
-    final color = isSelected ? const Color(0xFF00880C) : Colors.grey;
+    final color = isSelected ? AppColors.green : AppColors.muted;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),

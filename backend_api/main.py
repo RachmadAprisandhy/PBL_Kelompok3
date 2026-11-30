@@ -14,9 +14,19 @@ from skimage.feature import graycoprops
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-MODEL_PATH = os.path.join(BASE_DIR, "random_forest_texture_1042_full.pkl")
-FEATURE_PATH = os.path.join(BASE_DIR, "feature_random_forest_texture_1042_full.json")
-CLASS_PATH = os.path.join(BASE_DIR, "class_random_forest.pkl")
+COMBINED_MODEL_PATH = os.path.join(BASE_DIR, "random_forest_texture_1042_full_5class.pkl")
+COMBINED_FEATURE_PATH = os.path.join(BASE_DIR, "feature_random_forest_texture_1042_full_5class.json")
+COMBINED_CLASS_PATH = os.path.join(BASE_DIR, "class_random_forest_texture_1042_full_5class.pkl")
+
+# Pakai model gabungan setelah hasil training tersedia; sebelum itu tetap pakai model lama.
+if all(os.path.exists(path) for path in (COMBINED_MODEL_PATH, COMBINED_FEATURE_PATH, COMBINED_CLASS_PATH)):
+    MODEL_PATH = COMBINED_MODEL_PATH
+    FEATURE_PATH = COMBINED_FEATURE_PATH
+    CLASS_PATH = COMBINED_CLASS_PATH
+else:
+    MODEL_PATH = os.path.join(BASE_DIR, "random_forest_texture_1042_full.pkl")
+    FEATURE_PATH = os.path.join(BASE_DIR, "feature_random_forest_texture_1042_full.json")
+    CLASS_PATH = os.path.join(BASE_DIR, "class_random_forest.pkl")
 
 IMG_SIZE = (224, 224)
 KERNEL = np.ones((5, 5), np.uint8)
@@ -25,18 +35,26 @@ KERNEL = np.ones((5, 5), np.uint8)
 # Memuat model dan informasi fitur
 model = joblib.load(MODEL_PATH)
 with open(FEATURE_PATH, "r", encoding="utf-8") as feature_file:
-    feature_names = json.load(feature_file)
+    feature_data = json.load(feature_file)
+feature_names = (
+    feature_data.get("feature_names")
+    if isinstance(feature_data, dict)
+    else feature_data
+)
+if not isinstance(feature_names, list):
+    raise ValueError("Metadata fitur harus berisi daftar feature_names!")
 class_names = joblib.load(CLASS_PATH)
 
 # Validasi model dan fitur
 if len(feature_names) != 16:
     raise ValueError("Jumlah fitur model tidak sesuai!")
 
-if len(class_names) != 4:
-    raise ValueError("Jumlah kelas model tidak sesuai!")
+if len(class_names) not in (4, 5):
+    raise ValueError("Jumlah kelas model harus 4 (lama) atau 5 (gabungan)!")
 
 if list(model.classes_) != list(class_names):
     raise ValueError("Kelas model tidak sesuai!")
+print(f"Loaded Random Forest: {os.path.basename(MODEL_PATH)}; classes={class_names}", flush=True)
 
 # FUNGSI PREPROCESSING DAN SEGMENTASI
 

@@ -113,8 +113,8 @@ class _DetectionScreenState extends State<DetectionScreen> {
                 _buildGradeCard(
                   'Grade A',
                   'Kualitas baik',
-                  Colors.green.shade50,
-                  Colors.green,
+                  AppColors.mint,
+                  AppColors.green,
                 ),
                 _buildGradeCard(
                   'Grade B',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../detection/detection_screen.dart';
 import '../info/info_screens.dart';
@@ -47,19 +48,25 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 20),
               ListTile(
                 leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFE6F2E5),
-                  child: Icon(Icons.camera_alt, color: Color(0xFF00880C)),
+                  backgroundColor: AppColors.mint,
+                  child: Icon(Icons.camera_alt, color: AppColors.charcoal),
                 ),
-                title: const Text('Ambil Foto', style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text(
+                  'Ambil Foto',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: const Text('Gunakan kamera secara langsung'),
                 onTap: () async {
                   Navigator.pop(context);
-                  final XFile? image = await picker.pickImage(source: ImageSource.camera);
+                  final XFile? image = await picker.pickImage(
+                    source: ImageSource.camera,
+                  );
                   if (image != null && context.mounted) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => DetectionScreen(initialImage: image),
+                        builder: (context) =>
+                            DetectionScreen(initialImage: image),
                       ),
                     );
                   }
@@ -68,19 +75,25 @@ class HomeScreen extends StatelessWidget {
               const Divider(),
               ListTile(
                 leading: const CircleAvatar(
-                  backgroundColor: Color(0xFFE6F2E5),
-                  child: Icon(Icons.photo_library, color: Color(0xFF00880C)),
+                  backgroundColor: AppColors.mint,
+                  child: Icon(Icons.photo_library, color: AppColors.charcoal),
                 ),
-                title: const Text('Pilih dari Galeri', style: TextStyle(fontWeight: FontWeight.w600)),
+                title: const Text(
+                  'Pilih dari Galeri',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
                 subtitle: const Text('Ambil foto dari penyimpanan perangkat'),
                 onTap: () async {
                   Navigator.pop(context);
-                  final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+                  final XFile? image = await picker.pickImage(
+                    source: ImageSource.gallery,
+                  );
                   if (image != null && context.mounted) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => DetectionScreen(initialImage: image),
+                        builder: (context) =>
+                            DetectionScreen(initialImage: image),
                       ),
                     );
                   }
@@ -104,8 +117,12 @@ class HomeScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
                 decoration: const BoxDecoration(
-                  gradient: LinearGradient(colors: [AppColors.darkGreen, AppColors.green]),
-                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+                  gradient: LinearGradient(
+                    colors: [AppColors.green, AppColors.yellow],
+                  ),
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(28),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,19 +142,25 @@ class HomeScreen extends StatelessWidget {
                         IconButton(
                           tooltip: 'Tampilkan Tutorial Fitur',
                           onPressed: onShowTutorial,
-                          icon: const Icon(Icons.help_outline_rounded, color: AppColors.yellow),
+                          icon: const Icon(
+                            Icons.help_outline_rounded,
+                            color: AppColors.green,
+                          ),
                         ),
                         IconButton(
                           tooltip: 'Panduan Foto',
                           onPressed: () => _open(context, const GuideScreen()),
-                          icon: const Icon(Icons.notifications_none, color: Colors.white),
+                          icon: const Icon(
+                            Icons.notifications_none,
+                            color: Colors.white,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 3),
                     const Text(
                       'Ayo mulai deteksi kualitas pisangmu.',
-                      style: TextStyle(color: Color(0xFFE0EEE2)),
+                      style: TextStyle(color: AppColors.charcoal),
                     ),
                     const SizedBox(height: 22),
 
@@ -149,7 +172,7 @@ class HomeScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFF2B3),
+                          color: const Color(0xFFFFF4C2),
                           borderRadius: BorderRadius.circular(22),
                         ),
                         child: const Row(
@@ -164,7 +187,7 @@ class HomeScreen extends StatelessWidget {
                                       fontSize: 19,
                                       height: 1.25,
                                       fontWeight: FontWeight.w900,
-                                      color: AppColors.darkGreen,
+                                      color: AppColors.charcoal,
                                     ),
                                   ),
                                   SizedBox(height: 12),
@@ -173,7 +196,7 @@ class HomeScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.darkGreen,
+                                      color: AppColors.charcoal,
                                     ),
                                   ),
                                 ],
@@ -213,7 +236,7 @@ class HomeScreen extends StatelessWidget {
                               child: _GradeCard(
                                 grade: 'A',
                                 label: 'Kualitas baik',
-                                color: Color(0xFF247A3E),
+                                color: AppColors.green,
                                 emoji: '🍌',
                               ),
                             ),
@@ -222,7 +245,7 @@ class HomeScreen extends StatelessWidget {
                               child: _GradeCard(
                                 grade: 'B',
                                 label: 'Cukup baik',
-                                color: Color(0xFFE7A900),
+                                color: AppColors.yellow,
                                 emoji: '🍌',
                               ),
                             ),
@@ -260,8 +283,11 @@ class HomeScreen extends StatelessWidget {
                         Card(
                           child: ListTile(
                             leading: const CircleAvatar(
-                              backgroundColor: Color(0xFFE8F4E8),
-                              child: Icon(Icons.lightbulb_outline, color: AppColors.green),
+                              backgroundColor: AppColors.mint,
+                              child: Icon(
+                                Icons.lightbulb_outline,
+                                color: AppColors.green,
+                              ),
                             ),
                             title: const Text(
                               'Gunakan cahaya yang cukup',
@@ -311,24 +337,24 @@ class _GradeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 5),
-          child: Column(
-            children: [
-              Text(emoji, style: const TextStyle(fontSize: 27)),
-              const SizedBox(height: 7),
-              Text(
-                'Grade $grade',
-                style: TextStyle(color: color, fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.muted, fontSize: 10),
-              ),
-            ],
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 5),
+      child: Column(
+        children: [
+          Text(emoji, style: const TextStyle(fontSize: 27)),
+          const SizedBox(height: 7),
+          Text(
+            'Grade $grade',
+            style: TextStyle(color: color, fontWeight: FontWeight.w900),
           ),
-        ),
-      );
+          const SizedBox(height: 4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.muted, fontSize: 10),
+          ),
+        ],
+      ),
+    ),
+  );
 }

@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../auth/splash_screen.dart';
 import '../info/info_screens.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({
-    super.key,
-    this.onShowTutorial,
-  });
+  const ProfileScreen({super.key, this.onShowTutorial});
 
   final VoidCallback? onShowTutorial;
 
@@ -29,7 +27,11 @@ class ProfileScreen extends StatelessWidget {
                   const CircleAvatar(
                     radius: 31,
                     backgroundColor: AppColors.green,
-                    child: Icon(Icons.eco_rounded, size: 34, color: Colors.white),
+                    child: Icon(
+                      Icons.eco_rounded,
+                      size: 34,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -38,12 +40,18 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         Text(
                           'Pengguna BananaGrade',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
                         ),
                         SizedBox(height: 4),
                         Text(
                           'Mode Langsung (Tanpa Login • Penyimpanan Lokal)',
-                          style: TextStyle(color: AppColors.muted, fontSize: 12.5),
+                          style: TextStyle(
+                            color: AppColors.muted,
+                            fontSize: 12.5,
+                          ),
                         ),
                       ],
                     ),
@@ -101,20 +109,20 @@ class ProfileScreen extends StatelessWidget {
   }
 
   void _showStorageStatus(BuildContext context) => showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Status Penyimpanan Lokal'),
-          content: const Text(
-            'Aplikasi berjalan secara mandiri di perangkat (Offline-First) tanpa memerlukan login. Seluruh riwayat deteksi disimpan ke database SQLite perangkat.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('Tutup'),
-            ),
-          ],
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Status Penyimpanan Lokal'),
+      content: const Text(
+        'Aplikasi berjalan secara mandiri di perangkat (Offline-First) tanpa memerlukan login. Seluruh riwayat deteksi disimpan ke database SQLite perangkat.',
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Tutup'),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 class _ProfileTile extends StatelessWidget {
@@ -130,11 +138,11 @@ class _ProfileTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-        child: ListTile(
-          leading: Icon(icon, color: AppColors.green),
-          title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: onTap,
-        ),
-      );
+    child: ListTile(
+      leading: Icon(icon, color: AppColors.green),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }

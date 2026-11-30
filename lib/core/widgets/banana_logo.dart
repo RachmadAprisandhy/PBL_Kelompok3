@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 
 class BananaLogo extends StatelessWidget {
@@ -15,11 +16,14 @@ class BananaLogo extends StatelessWidget {
           width: compact ? 64 : 88,
           height: compact ? 64 : 88,
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF5C9),
+            color: AppColors.mint,
             borderRadius: BorderRadius.circular(compact ? 18 : 26),
           ),
           alignment: Alignment.center,
-          child: Text(compact ? '🍌' : '🍌', style: TextStyle(fontSize: compact ? 38 : 54)),
+          child: Text(
+            compact ? '🍌' : '🍌',
+            style: TextStyle(fontSize: compact ? 38 : 54),
+          ),
         ),
         const SizedBox(height: 8),
         RichText(
@@ -30,8 +34,14 @@ class BananaLogo extends StatelessWidget {
               letterSpacing: -0.8,
             ),
             children: const [
-              TextSpan(text: 'Banana', style: TextStyle(color: AppColors.darkGreen)),
-              TextSpan(text: 'Grade', style: TextStyle(color: Color(0xFFE9A900))),
+              TextSpan(
+                text: 'Banana',
+                style: TextStyle(color: AppColors.charcoal),
+              ),
+              TextSpan(
+                text: 'Grade',
+                style: TextStyle(color: AppColors.green),
+              ),
             ],
           ),
         ),

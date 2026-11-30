@@ -1,0 +1,34 @@
+{
+  "classes": [
+    "Grade A",
+    "Grade B",
+    "Grade C",
+    "Grade D",
+    "Non-Pisang"
+  ],
+  "feature_names": [
+    "Texture_contrast_0",
+    "Texture_homogeneity_0",
+    "Texture_contrast_45",
+    "Texture_homogeneity_45",
+    "Texture_contrast_90",
+    "Texture_homogeneity_90",
+    "Texture_contrast_135",
+    "Texture_homogeneity_135",
+    "Texture_energy_mean",
+    "Texture_correlation_mean",
+    "H_mean",
+    "H_std",
+    "S_mean",
+    "V_mean",
+    "Shape_aspect_ratio",
+    "Shape_solidity"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "feature_method": "GrabCut + GLCM texture/color/shape, 16 features",
+  "model_file": "random_forest_texture_1042_full_5class.pkl",
+  "class_file": "class_random_forest_texture_1042_full_5class.pkl"
+}

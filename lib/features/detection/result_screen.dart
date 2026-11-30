@@ -1,8 +1,9 @@
-
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+
 import '../../core/theme/app_theme.dart';
 import '../../data/models/grading_result.dart';
 import '../../data/local/app_database.dart';
@@ -35,7 +36,7 @@ class _ResultScreenState extends State<ResultScreen> {
   Color get _gradeColor {
     switch (widget.ripenessLevel) {
       case 'Grade A':
-        return Colors.green;
+        return AppColors.green;
       case 'Grade B':
         return Colors.orange;
       case 'Grade C':
@@ -95,9 +96,7 @@ class _ResultScreenState extends State<ResultScreen> {
       setState(() => _isSaving = false);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Berhasil disimpan ke riwayat!'),
-        ),
+        const SnackBar(content: Text('Berhasil disimpan ke riwayat!')),
       );
 
       Navigator.pop(context);
@@ -115,14 +114,13 @@ class _ResultScreenState extends State<ResultScreen> {
 
       setState(() => _isSaving = false);
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal menyimpan: $e')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Gagal menyimpan: $e')));
     }
   }
 
   Widget _buildProbabilityCard() {
-    final grades = ['Grade A', 'Grade B', 'Grade C', 'Grade D'];
+    final grades = ['Grade A', 'Grade B', 'Grade C', 'Grade D', 'Non-Pisang'];
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -135,7 +133,7 @@ class _ResultScreenState extends State<ResultScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'Probabilitas Setiap Grade',
+            'Probabilitas Setiap Kelas',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
@@ -154,13 +152,16 @@ class _ResultScreenState extends State<ResultScreen> {
 
             switch (grade) {
               case 'Grade A':
-                color = Colors.green;
+                color = AppColors.green;
                 break;
               case 'Grade B':
                 color = Colors.orange;
                 break;
               case 'Grade C':
                 color = Colors.deepOrange;
+                break;
+              case 'Non-Pisang':
+                color = Colors.red;
                 break;
               default:
                 color = Colors.blueGrey;
@@ -233,10 +234,7 @@ class _ResultScreenState extends State<ResultScreen> {
               decoration: BoxDecoration(
                 color: Colors.grey.shade100,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: Colors.grey.shade300,
-                  width: 1.5,
-                ),
+                border: Border.all(color: Colors.grey.shade300, width: 1.5),
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
@@ -246,9 +244,7 @@ class _ResultScreenState extends State<ResultScreen> {
                         fit: BoxFit.cover,
                         width: double.infinity,
                       )
-                    : const Center(
-                        child: Text('Gambar tidak ditemukan'),
-                      ),
+                    : const Center(child: Text('Gambar tidak ditemukan')),
               ),
             ),
 
@@ -260,9 +256,7 @@ class _ResultScreenState extends State<ResultScreen> {
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: _gradeColor.withValues(alpha: 0.4),
-                ),
+                border: Border.all(color: _gradeColor.withValues(alpha: 0.4)),
               ),
               child: Row(
                 children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_theme.dart';
 
 class TutorialTargetItem {
@@ -145,10 +146,13 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                             height: 32,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: (isSelected
-                                      ? AppColors.yellow
-                                      : Colors.white)
-                                  .withValues(alpha: 0.35 * (1 - _pulseController.value * 0.5)),
+                              color:
+                                  (isSelected ? AppColors.green : Colors.white)
+                                      .withValues(
+                                        alpha:
+                                            0.35 *
+                                            (1 - _pulseController.value * 0.5),
+                                      ),
                             ),
                           ),
                         ),
@@ -160,9 +164,12 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: isSelected
-                                  ? AppColors.yellow
+                                  ? AppColors.green
                                   : AppColors.green,
-                              border: Border.all(color: Colors.white, width: 2.2),
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 2.2,
+                              ),
                               boxShadow: const [
                                 BoxShadow(
                                   color: Colors.black26,
@@ -178,7 +185,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
                                 color: isSelected
-                                    ? AppColors.darkGreen
+                                    ? AppColors.charcoal
                                     : Colors.white,
                               ),
                             ),
@@ -198,7 +205,12 @@ class _TutorialOverlayState extends State<TutorialOverlay>
 
           // 3B. Mode Langkah: Tampilkan Balon Teks Singkat di Dekat Fitur yang Disorot
           if (!_showAllAtOnce && activeRect != null)
-            _buildStepCalloutCard(context, screenSize, activeRect, activeTarget),
+            _buildStepCalloutCard(
+              context,
+              screenSize,
+              activeRect,
+              activeTarget,
+            ),
 
           // 4. Bar Kontrol Atas
           SafeArea(
@@ -220,7 +232,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                       children: [
                         Icon(
                           Icons.touch_app_rounded,
-                          color: AppColors.yellow,
+                          color: AppColors.green,
                           size: 16,
                         ),
                         SizedBox(width: 6),
@@ -239,7 +251,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                   TextButton.icon(
                     style: TextButton.styleFrom(
                       backgroundColor: Colors.white.withValues(alpha: 0.92),
-                      foregroundColor: AppColors.darkGreen,
+                      foregroundColor: AppColors.charcoal,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 12,
                         vertical: 6,
@@ -279,7 +291,6 @@ class _TutorialOverlayState extends State<TutorialOverlay>
               ),
             ),
           ),
-
         ],
       ),
     );
@@ -324,7 +335,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                         const Text(
                           'Daftar Petunjuk Fitur',
                           style: TextStyle(
-                            color: AppColors.darkGreen,
+                            color: AppColors.charcoal,
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
                           ),
@@ -354,7 +365,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                     child: Text(
                       '${widget.targets.length} fitur',
                       style: const TextStyle(
-                        color: AppColors.darkGreen,
+                        color: AppColors.charcoal,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),
@@ -372,8 +383,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
               child: ListView.separated(
                 padding: const EdgeInsets.all(12),
                 itemCount: widget.targets.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: 9),
+                separatorBuilder: (context, index) => const SizedBox(height: 9),
                 itemBuilder: (context, index) {
                   final item = widget.targets[index];
 
@@ -423,7 +433,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                                   Text(
                                     item.title,
                                     style: const TextStyle(
-                                      color: AppColors.darkGreen,
+                                      color: AppColors.charcoal,
                                       fontSize: 13,
                                       fontWeight: FontWeight.w800,
                                     ),
@@ -463,8 +473,8 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.yellow,
-                    foregroundColor: AppColors.darkGreen,
+                    backgroundColor: AppColors.green,
+                    foregroundColor: AppColors.charcoal,
                     elevation: 0,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
@@ -506,7 +516,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppColors.yellow, width: 2),
+          border: Border.all(color: AppColors.green, width: 2),
           boxShadow: const [
             BoxShadow(
               color: Colors.black38,
@@ -545,7 +555,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w900,
-                      color: AppColors.darkGreen,
+                      color: AppColors.charcoal,
                     ),
                   ),
                 ),
@@ -592,7 +602,10 @@ class _TutorialOverlayState extends State<TutorialOverlay>
                       minimumSize: Size.zero,
                     ),
                     onPressed: _prevStep,
-                    child: const Text('Sebelumnya', style: TextStyle(fontSize: 12)),
+                    child: const Text(
+                      'Sebelumnya',
+                      style: TextStyle(fontSize: 12),
+                    ),
                   ),
                 const SizedBox(width: 8),
                 FilledButton.icon(
@@ -630,10 +643,7 @@ class _TutorialOverlayState extends State<TutorialOverlay>
 }
 
 class _SpotlightPainter extends CustomPainter {
-  const _SpotlightPainter({
-    required this.targetRect,
-    required this.isCircle,
-  });
+  const _SpotlightPainter({required this.targetRect, required this.isCircle});
 
   final Rect? targetRect;
   final bool isCircle;
@@ -677,7 +687,7 @@ class _SpotlightPainter extends CustomPainter {
     );
 
     final borderPaint = Paint()
-      ..color = AppColors.yellow
+      ..color = AppColors.green
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5;
 

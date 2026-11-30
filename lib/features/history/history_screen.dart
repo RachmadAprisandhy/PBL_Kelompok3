@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/grading_result.dart';
 import '../../data/local/app_database.dart';
+import '../../core/theme/app_theme.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -122,10 +123,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
         return Theme(
           data: ThemeData.dark().copyWith(
             colorScheme: const ColorScheme.dark(
-              primary: Color(0xFF1B4D3E),
-              onPrimary: Colors.white,
-              surface: Colors.grey,
-              onSurface: Colors.white,
+              primary: AppColors.green,
+              onPrimary: AppColors.charcoal,
+              surface: AppColors.ivory,
+              onSurface: AppColors.charcoal,
             ),
           ),
           child: child!,
@@ -223,13 +224,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Riwayat Deteksi'),
-        backgroundColor: const Color(0xFF1B4D3E),
+        backgroundColor: AppColors.charcoal,
         foregroundColor: Colors.white,
         actions: [
           IconButton(
             icon: Icon(
               Icons.filter_list,
-              color: _selectedGrade != null ? Colors.amberAccent : Colors.white,
+              color: _selectedGrade != null ? AppColors.green : Colors.white,
             ),
             onPressed: () => _showGradeFilterDialog(context),
             tooltip: 'Filter Grade',
@@ -237,7 +238,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           IconButton(
             icon: Icon(
               Icons.calendar_month,
-              color: _selectedDate != null ? Colors.amberAccent : Colors.white,
+              color: _selectedDate != null ? AppColors.green : Colors.white,
             ),
             onPressed: () => _selectDate(context),
             tooltip: 'Filter Tanggal',
@@ -284,7 +285,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       horizontal: 16,
                       vertical: 8,
                     ),
-                    color: Colors.green.withValues(alpha: 0.15),
+                    color: AppColors.mint.withValues(alpha: 0.45),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -374,7 +375,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                             style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFF1B4D3E),
+                                              color: AppColors.charcoal,
                                             ),
                                           ),
                                           const SizedBox(height: 6),

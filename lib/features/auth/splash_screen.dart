@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/banana_logo.dart';
 import '../home/app_shell.dart';
@@ -46,38 +48,41 @@ class _SplashScreenState extends State<SplashScreen>
       duration: const Duration(milliseconds: 2400),
     )..repeat(reverse: true);
 
-    _logoScale = TweenSequence<double>([
-      TweenSequenceItem(
-        tween: Tween(begin: 0.4, end: 1.08)
-            .chain(CurveTween(curve: Curves.easeOutCubic)),
-        weight: 65,
-      ),
-      TweenSequenceItem(
-        tween: Tween(begin: 1.08, end: 1.0)
-            .chain(CurveTween(curve: Curves.easeInOut)),
-        weight: 35,
-      ),
-    ]).animate(
-      CurvedAnimation(
-        parent: _mainController,
-        curve: const Interval(0.0, 0.45),
-      ),
-    );
+    _logoScale =
+        TweenSequence<double>([
+          TweenSequenceItem(
+            tween: Tween(
+              begin: 0.4,
+              end: 1.08,
+            ).chain(CurveTween(curve: Curves.easeOutCubic)),
+            weight: 65,
+          ),
+          TweenSequenceItem(
+            tween: Tween(
+              begin: 1.08,
+              end: 1.0,
+            ).chain(CurveTween(curve: Curves.easeInOut)),
+            weight: 35,
+          ),
+        ]).animate(
+          CurvedAnimation(
+            parent: _mainController,
+            curve: const Interval(0.0, 0.45),
+          ),
+        );
 
     _logoFade = CurvedAnimation(
       parent: _mainController,
       curve: const Interval(0.0, 0.30, curve: Curves.easeIn),
     );
 
-    _textSlide = Tween<Offset>(
-      begin: const Offset(0, 0.35),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: _mainController,
-        curve: const Interval(0.28, 0.65, curve: Curves.easeOutCubic),
-      ),
-    );
+    _textSlide = Tween<Offset>(begin: const Offset(0, 0.35), end: Offset.zero)
+        .animate(
+          CurvedAnimation(
+            parent: _mainController,
+            curve: const Interval(0.28, 0.65, curve: Curves.easeOutCubic),
+          ),
+        );
 
     _textFade = CurvedAnimation(
       parent: _mainController,
@@ -129,11 +134,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              Color(0xFFFFFDF5),
-              Color(0xFFFFF4C2),
-              Color(0xFFE7F5E8),
-            ],
+            colors: [AppColors.white, AppColors.mint, AppColors.ivory],
           ),
         ),
         child: Stack(
@@ -148,12 +149,18 @@ class _SplashScreenState extends State<SplashScreen>
                     Positioned(
                       top: 60 + dy,
                       left: -25,
-                      child: _buildBgCircle(130, AppColors.lime.withValues(alpha: 0.18)),
+                      child: _buildBgCircle(
+                        130,
+                        AppColors.mint.withValues(alpha: 0.18),
+                      ),
                     ),
                     Positioned(
                       bottom: 110 - dy,
                       right: -35,
-                      child: _buildBgCircle(160, AppColors.yellow.withValues(alpha: 0.22)),
+                      child: _buildBgCircle(
+                        160,
+                        AppColors.green.withValues(alpha: 0.22),
+                      ),
                     ),
                     Positioned(
                       top: 110 - dy * 0.7,
@@ -162,7 +169,10 @@ class _SplashScreenState extends State<SplashScreen>
                         opacity: 0.45,
                         child: Transform.rotate(
                           angle: 0.25,
-                          child: const Text('🍃', style: TextStyle(fontSize: 32)),
+                          child: const Text(
+                            '🍃',
+                            style: TextStyle(fontSize: 32),
+                          ),
                         ),
                       ),
                     ),
@@ -173,7 +183,10 @@ class _SplashScreenState extends State<SplashScreen>
                         opacity: 0.45,
                         child: Transform.rotate(
                           angle: -0.2,
-                          child: const Text('🍃', style: TextStyle(fontSize: 28)),
+                          child: const Text(
+                            '🍃',
+                            style: TextStyle(fontSize: 28),
+                          ),
                         ),
                       ),
                     ),
@@ -192,9 +205,13 @@ class _SplashScreenState extends State<SplashScreen>
 
                     // Logo dengan Animasi Pulse Ring & Scale Bounce
                     AnimatedBuilder(
-                      animation: Listenable.merge([_mainController, _pulseController]),
+                      animation: Listenable.merge([
+                        _mainController,
+                        _pulseController,
+                      ]),
                       builder: (context, child) {
-                        final pulseScale = 1.0 + (_pulseController.value * 0.12);
+                        final pulseScale =
+                            1.0 + (_pulseController.value * 0.12);
                         return Opacity(
                           opacity: _logoFade.value,
                           child: Transform.scale(
@@ -209,8 +226,10 @@ class _SplashScreenState extends State<SplashScreen>
                                     height: 148,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: AppColors.yellow.withValues(
-                                        alpha: 0.22 * (1 - _pulseController.value * 0.4),
+                                      color: AppColors.green.withValues(
+                                        alpha:
+                                            0.22 *
+                                            (1 - _pulseController.value * 0.4),
                                       ),
                                     ),
                                   ),
@@ -222,7 +241,9 @@ class _SplashScreenState extends State<SplashScreen>
                                     height: 118,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      color: AppColors.green.withValues(alpha: 0.08),
+                                      color: AppColors.green.withValues(
+                                        alpha: 0.08,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -279,7 +300,7 @@ class _SplashScreenState extends State<SplashScreen>
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
-                                      color: AppColors.darkGreen,
+                                      color: AppColors.charcoal,
                                     ),
                                   ),
                                 ],
@@ -350,10 +371,7 @@ class _SplashScreenState extends State<SplashScreen>
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }

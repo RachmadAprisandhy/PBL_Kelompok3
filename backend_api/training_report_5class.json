@@ -1,0 +1,357 @@
+{
+  "dataset_source": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train",
+  "train_images_used": 1631,
+  "test_images_used": 407,
+  "class_counts_train": {
+    "Grade A": 300,
+    "Grade B": 299,
+    "Grade C": 297,
+    "Grade D": 293,
+    "Non-Pisang": 442
+  },
+  "class_counts_test": {
+    "Grade A": 75,
+    "Grade B": 75,
+    "Grade C": 72,
+    "Grade D": 72,
+    "Non-Pisang": 113
+  },
+  "test_size": 0.2,
+  "random_seed": 42,
+  "accuracy": 0.8329238329238329,
+  "macro_f1": 0.8246626448800978,
+  "classification_report": {
+    "Grade A": {
+      "precision": 0.9295774647887324,
+      "recall": 0.88,
+      "f1-score": 0.9041095890410958,
+      "support": 75.0
+    },
+    "Grade B": {
+      "precision": 0.782051282051282,
+      "recall": 0.8133333333333334,
+      "f1-score": 0.7973856209150327,
+      "support": 75.0
+    },
+    "Grade C": {
+      "precision": 0.7428571428571429,
+      "recall": 0.7222222222222222,
+      "f1-score": 0.7323943661971831,
+      "support": 72.0
+    },
+    "Grade D": {
+      "precision": 0.7283950617283951,
+      "recall": 0.8194444444444444,
+      "f1-score": 0.7712418300653595,
+      "support": 72.0
+    },
+    "Non-Pisang": {
+      "precision": 0.9439252336448598,
+      "recall": 0.8938053097345132,
+      "f1-score": 0.9181818181818182,
+      "support": 113.0
+    },
+    "accuracy": 0.8329238329238329,
+    "macro avg": {
+      "precision": 0.8253612370140825,
+      "recall": 0.8257610619469027,
+      "f1-score": 0.8246626448800978,
+      "support": 407.0
+    },
+    "weighted avg": {
+      "precision": 0.837753970872307,
+      "recall": 0.8329238329238329,
+      "f1-score": 0.8344680401281527,
+      "support": 407.0
+    }
+  },
+  "confusion_matrix_labels": [
+    "Grade A",
+    "Grade B",
+    "Grade C",
+    "Grade D",
+    "Non-Pisang"
+  ],
+  "confusion_matrix": [
+    [
+      66,
+      6,
+      0,
+      2,
+      1
+    ],
+    [
+      2,
+      61,
+      8,
+      1,
+      3
+    ],
+    [
+      0,
+      8,
+      52,
+      12,
+      0
+    ],
+    [
+      0,
+      3,
+      8,
+      59,
+      2
+    ],
+    [
+      3,
+      0,
+      2,
+      7,
+      101
+    ]
+  ],
+  "failed_images": [
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\023.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\9110.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\02_kaleng_kopi\\029.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\034.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\015.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\581.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\11_Car\\96ca4459-38cc-4f94-a253-8b0330bb0636.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\025.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\9142.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\362.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\11_Car\\2930f140-16df-418b-bb91-856f2dd3da6e.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\10_jajanan\\021.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\tambahan_commons_20261125\\011.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\026.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\001.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\04_laptop\\007.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade B\\490.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\012.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\106.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\018.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\016.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\177.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\tambahan_commons_20261125\\010.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\87 (2).png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\02_kaleng_kopi\\003.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\025.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\05_gelas\\030.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\027.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\037.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\10_jajanan\\001.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\03_mouse\\002.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\555.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\tambahan_commons_20261125\\033.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\535.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\035.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\09_benda_hijau\\024.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "train",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\596.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\020.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\100.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\9149.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\01_motor\\037.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\010.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\009.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\9051.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\294.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Non-Pisang\\06_daun_pohon\\006.jpg",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade D\\283.png",
+      "error": "Foreground segmentation returned an empty mask"
+    },
+    {
+      "split": "test",
+      "path": "G:\\.shortcut-targets-by-id\\1AI7SzEx1Y6mTJAbThxljTH7OK8BntuUO\\Banana Images\\Real Dataset\\train\\Grade C\\8075.png",
+      "error": "Foreground segmentation returned an empty mask"
+    }
+  ],
+  "model_file": "random_forest_texture_1042_full_5class.pkl",
+  "metadata_file": "feature_random_forest_texture_1042_full_5class.json",
+  "class_file": "class_random_forest_texture_1042_full_5class.pkl"
+}
