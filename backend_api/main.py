@@ -17,6 +17,8 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 COMBINED_MODEL_PATH = os.path.join(BASE_DIR, "random_forest_texture_1042_full_5class.pkl")
 COMBINED_FEATURE_PATH = os.path.join(BASE_DIR, "feature_random_forest_texture_1042_full_5class.json")
 COMBINED_CLASS_PATH = os.path.join(BASE_DIR, "class_random_forest_texture_1042_full_5class.pkl")
+BINARY_MODEL_PATH = os.path.join(BASE_DIR, "artifacts", "random_forest_banana_nonbanana.pkl")
+BINARY_FEATURE_PATH = os.path.join(BASE_DIR, "artifacts", "random_forest_banana_nonbanana.json")
 
 # Pakai model gabungan setelah hasil training tersedia; sebelum itu tetap pakai model lama.
 if all(os.path.exists(path) for path in (COMBINED_MODEL_PATH, COMBINED_FEATURE_PATH, COMBINED_CLASS_PATH)):
@@ -55,6 +57,19 @@ if len(class_names) not in (4, 5):
 if list(model.classes_) != list(class_names):
     raise ValueError("Kelas model tidak sesuai!")
 print(f"Loaded Random Forest: {os.path.basename(MODEL_PATH)}; classes={class_names}", flush=True)
+
+binary_model = None
+binary_feature_names = None
+if os.path.exists(BINARY_MODEL_PATH) and os.path.exists(BINARY_FEATURE_PATH):
+    binary_model = joblib.load(BINARY_MODEL_PATH)
+    with open(BINARY_FEATURE_PATH, "r", encoding="utf-8") as feature_file:
+        binary_feature_data = json.load(feature_file)
+    binary_feature_names = binary_feature_data.get("feature_names")
+    if not isinstance(binary_feature_names, list) or len(binary_feature_names) != 16:
+        raise ValueError("Metadata fitur model deteksi pisang harus berisi 16 fitur!")
+    if not {"Banana", "Non-Banana"}.issubset(set(binary_model.classes_)):
+        raise ValueError("Model deteksi objek harus memiliki kelas Banana dan Non-Banana!")
+    print(f"Loaded binary classifier: {os.path.basename(BINARY_MODEL_PATH)}", flush=True)
 
 # FUNGSI PREPROCESSING DAN SEGMENTASI
 
@@ -338,7 +353,15 @@ def predict_banana(image):
     # Ekstraksi 16 fitur
     features = extract_all_features(image)
 
-    # Membuat DataFrame dengan nama fitur model
+    # Jalankan pemeriksaan objek sebelum menentukan grade jika model biner tersedia.
+    non_banana_probability = 0.0
+    if binary_model is not None:
+        binary_input = pd.DataFrame([features], columns=binary_feature_names)
+        binary_probabilities = binary_model.predict_proba(binary_input)[0]
+        binary_probability_map = dict(zip(binary_model.classes_, binary_probabilities))
+        non_banana_probability = float(binary_probability_map["Non-Banana"])
+
+    # Membuat DataFrame dengan nama fitur model grade
     input_data = pd.DataFrame(
         [features],
         columns=feature_names
@@ -351,12 +374,16 @@ def predict_banana(image):
     probabilities = model.predict_proba(input_data)[0]
 
     probability_result = {
-        grade: round(float(probability) * 100, 2)
+        grade: round(float(probability) * (1.0 - non_banana_probability) * 100, 2)
         for grade, probability in zip(
             model.classes_,
             probabilities
         )
     }
+    if binary_model is not None:
+        probability_result["Non-Pisang"] = round(non_banana_probability * 100, 2)
+        if non_banana_probability >= 0.5:
+            prediction = "Non-Pisang"
 
     return {
         "predicted_grade": str(prediction),

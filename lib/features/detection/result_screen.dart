@@ -43,6 +43,8 @@ class _ResultScreenState extends State<ResultScreen> {
         return Colors.deepOrange;
       case 'Grade D':
         return Colors.blueGrey;
+      case 'Non-Pisang':
+        return Colors.red;
       default:
         return AppColors.green;
     }
@@ -58,6 +60,8 @@ class _ResultScreenState extends State<ResultScreen> {
         return 'Pisang termasuk kategori Grade C berdasarkan hasil klasifikasi model.';
       case 'Grade D':
         return 'Pisang termasuk kategori Grade D berdasarkan hasil klasifikasi model.';
+      case 'Non-Pisang':
+        return 'Gambar ini terdeteksi bukan pisang, jadi tidak diberi grade.';
       default:
         return 'Hasil klasifikasi tidak dikenali.';
     }
