@@ -2,9 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:path/path.dart' as p;
 
 class GradingApi {
-  // Alamat FastAPI di laptop
-  static const String baseUrl =
-      'https://banana-grading-api.onrender.com';
+  // Override at launch to use a local API, for example:
+  // --dart-define=BANANA_API_URL=http://192.168.1.20:8000
+  static const String baseUrl = String.fromEnvironment(
+    'BANANA_API_URL',
+    defaultValue: 'https://banana-grading-api.onrender.com',
+  );
 
   // Konfigurasi Dio
   final Dio _dio = Dio(
